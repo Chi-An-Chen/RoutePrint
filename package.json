@@ -1,0 +1,35 @@
+{
+  "name": "routeprint",
+  "version": "0.2.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m host.app",
+    "data": "sh repro/build_data.sh",
+    "test:host": "python3 -m unittest discover -s tests -p test_city.py",
+    "smoke:city": "node tests/city.mjs",
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build && vite build --mode demo",
+    "demo": "vite --mode demo --host 127.0.0.1",
+    "build:timeline": "tsc --noEmit && vite build --mode timeline",
+    "smoke:timeline": "node tests/timeline.mjs && node tests/map.mjs && node tests/recap.mjs && node tests/map-overview.mjs && node tests/timeline-controls.mjs",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "smoke": "node tests/smoke.mjs && node tests/appearance.mjs"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@fontsource-variable/manrope": "^6.0.0",
+    "@fontsource/ibm-plex-mono": "^6.0.2",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}

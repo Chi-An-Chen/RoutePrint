@@ -1,0 +1,28 @@
+services:
+  routeprint:
+    build:
+      context: .
+    ports:
+      - "127.0.0.1:4174:4173"
+    environment:
+      ROUTING_PROVIDER: "${ROUTING_PROVIDER:-auto}"
+      GEOAPIFY_API_KEY: "${GEOAPIFY_API_KEY:-}"
+      GEOAPIFY_DAILY_LIMIT: "${GEOAPIFY_DAILY_LIMIT:-2400}"
+    volumes:
+      - type: bind
+        source: ./city
+        target: /app/city
+        read_only: true
+        bind:
+          create_host_path: false
+      - routeprint-usage:/app/.run
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  routeprint-usage:

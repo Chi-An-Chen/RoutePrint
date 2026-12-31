@@ -1,0 +1,147 @@
+/* The extra scene picker is confined to the preview build. */
+.atmosphere.scene-b {
+  background:
+    radial-gradient(ellipse 88% 70% at 40% -8%, #fbfaf6, transparent 92%),
+    linear-gradient(162deg, #e6e5e1, #e4dfd9 63%, #ebdfd2);
+}
+:root[data-theme='dark'] .atmosphere.scene-b {
+  background: radial-gradient(ellipse 76% 84% at 90% 75%, #272220, transparent), #171a1d;
+}
+.atmosphere.scene-c {
+  background:
+    radial-gradient(ellipse 85% 66% at 89% 105%, #c9cde5, transparent),
+    radial-gradient(ellipse 85% 60% at 6% 96%, #c5dfec, transparent),
+    linear-gradient(145deg, #edf0f9, #f6f6fa 44%, #dde9f0);
+}
+:root[data-theme='dark'] .atmosphere.scene-c {
+  background:
+    radial-gradient(ellipse 60% 50% at 99% 88%, #2c2840, transparent),
+    radial-gradient(ellipse 65% 70% at 3% 106%, #172f46, transparent), #141824;
+}
+.demo-mast {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+}
+.demo-mast .header-buttons {
+  justify-self: end;
+}
+.demo-bar {
+  border-radius: 15px;
+  z-index: 5;
+  position: relative;
+  padding: 3px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.demo-bar > button {
+  border-radius: 12px;
+  min-width: 44px;
+  font-size: 13px;
+  font-weight: 580;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.demo-bar > button[data-bg] {
+  padding: 0 10px;
+}
+.demo-bar > button[aria-pressed='true'] {
+  background: #ffffffde;
+  box-shadow: 0 1px 4px #19224218;
+  color: var(--text);
+}
+.demo-bar > i {
+  background: #20374c2e;
+  width: 1px;
+  height: 17px;
+  margin-inline: 4px;
+}
+.demo-tuning {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 9px);
+  width: 286px;
+  max-width: 100%;
+  padding: 13px 16px 6px;
+  border-radius: 16px;
+  background: var(--raised);
+  box-shadow: var(--popover-rim);
+  font-size: 14px;
+}
+.demo-tuning p {
+  font-size: 15px;
+  font-weight: 680;
+  margin-bottom: 5px;
+}
+.demo-tuning button {
+  font-size: 13px;
+  border-radius: 8px;
+}
+@media (max-width: 1110px) {
+  .demo-mast {
+    padding-inline: 20px;
+  }
+  .demo-mast .brand {
+    font-size: 22px;
+  }
+  .demo-bar > button[data-bg] {
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 920px) {
+  .demo-mast {
+    grid-template-columns: auto 1fr;
+    height: auto;
+    gap: 8px 0;
+    padding: 10px 12px;
+  }
+  .demo-bar {
+    grid-row: 2;
+    grid-column: 1/-1;
+    width: min(100%, 478px);
+    margin: auto;
+  }
+  .demo-bar > button[data-bg] {
+    flex: 1;
+    padding-inline: 4px;
+  }
+  .demo-mast + .workspace .stage {
+    width: clamp(
+      226px,
+      calc((100svh - 538px - env(safe-area-inset-bottom)) * 0.8),
+      min(calc(100vw - 40px), 486px)
+    );
+  }
+}
+@media (max-width: 520px) {
+  .demo-mast .brand {
+    font-size: 19px;
+  }
+}
+@media (max-width: 465px) {
+  .demo-bar button[data-bg] span {
+    display: none;
+  }
+  .demo-bar button[data-bg]::after {
+    content: attr(data-short);
+  }
+}
+@media (max-width: 389px) {
+  .demo-mast .brand {
+    font-size: 0;
+  }
+  .demo-bar {
+    gap: 0;
+  }
+  .demo-bar > button[data-bg] {
+    min-width: 0;
+    font-size: 12px;
+    padding: 0 1px;
+  }
+  .demo-bar > i {
+    margin-inline: 1px;
+  }
+  :root:lang(en) .demo-bar > button[data-bg] {
+    font-size: 11px;
+  }
+}

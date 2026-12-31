@@ -1,0 +1,168 @@
+.atmosphere.motion {
+  filter: none;
+}
+.atmosphere.motion canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+.atmosphere.scene-ab,
+.atmosphere.scene-a {
+  background:
+    radial-gradient(ellipse 70% 91% at 2% 0%, #f7f3ea, transparent 84%),
+    radial-gradient(ellipse 73% 78% at 100% 96%, #d8dbe6, transparent 88%),
+    linear-gradient(145deg, #e7ded3, #efebe4 61%, #e4e3e1);
+}
+:root[data-theme='dark'] :is(.atmosphere.scene-ab, .atmosphere.scene-a) {
+  background:
+    radial-gradient(ellipse 72% 75% at 2% 4%, #272a3a, transparent 88%),
+    radial-gradient(ellipse 64% 93% at 98% 90%, #302422, transparent 86%), #151518;
+}
+.motion canvas {
+  mask-image: linear-gradient(#0001, #000 105px, #000 calc(100% - 54px), #000b);
+}
+@media (max-width: 850px) {
+  .motion canvas {
+    mask-image: linear-gradient(transparent, #000 16%, #000 68%, #0008);
+  }
+}
+@media (prefers-contrast: more) {
+  .motion canvas {
+    visibility: hidden;
+  }
+}
+.motion-sliders {
+  --track: #7979813f;
+  padding-block: 2px;
+}
+.motion-sliders label {
+  display: grid;
+  align-items: center;
+  gap: 12px;
+  grid-template-columns: 4.3em minmax(0, 1fr) 3.15em;
+  font-size: 14px;
+  font-weight: 520;
+}
+:root:lang(en) .motion-sliders label {
+  grid-template-columns: 6em minmax(0, 1fr) 3.15em;
+}
+.motion-sliders output {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  text-align: right;
+}
+.motion-sliders input[type='range'] {
+  min-width: 0;
+  height: 44px;
+  cursor: pointer;
+  accent-color: var(--accent-fill);
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: none;
+  border-radius: 5px;
+}
+/* Keep the actual streets visible behind the controls while tuning them. */
+.sheet.preferences {
+  --tray-top: 78px;
+  --glass: #f9f8f5fa;
+  --panel-fill: #ffffffa8;
+  --line: #37363c1a;
+  width: min(352px, calc(100vw - 24px));
+  position: fixed;
+  inset: var(--tray-top) clamp(24px, 3.5vw, 68px) auto auto;
+  margin: 0;
+  max-height: calc(100dvh - var(--tray-top) - 12px);
+  box-shadow:
+    var(--rim),
+    0 2px 6px #1b192322,
+    0 16px 50px -10px #18182144;
+}
+:root[data-theme='dark'] .sheet.preferences {
+  --glass: #26262bfb;
+  --panel-fill: #ffffff0e;
+  --line: #ffffff1a;
+  box-shadow:
+    var(--rim),
+    0 3px 9px #0002,
+    0 16px 50px -6px #0009;
+}
+.sheet.preferences::backdrop {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.preferences .street-settings,
+.preferences .display-settings {
+  border-radius: var(--control);
+  background: var(--panel-fill);
+  margin-bottom: 8px;
+}
+:root .sheet.preferences button.settings {
+  background: transparent;
+  padding: 8px 14px;
+  min-height: 50px;
+  font-size: 15px;
+  margin: 0;
+}
+.preferences .motion-sliders {
+  padding: 4px 0 0;
+  border-block: 1px solid var(--line);
+  margin: 0 14px;
+}
+.preferences .display-settings .settings + .settings {
+  position: relative;
+}
+.preferences .display-settings .settings + .settings::before {
+  content: '';
+  position: absolute;
+  inset: 0 14px auto;
+  border-top: 1px solid var(--line);
+}
+.street-settings .simple,
+.preferences .about-link {
+  padding: 0 14px;
+  border-radius: var(--control);
+  font-size: 14px;
+  width: 100%;
+  min-height: 44px;
+  justify-content: flex-start;
+}
+.preferences .about-link {
+  color: var(--muted);
+}
+.about-link svg:last-child {
+  transform: rotate(-90deg);
+  margin-left: auto;
+}
+.sheet.preferences .street-settings p {
+  padding: 0 14px;
+  font-size: 13px;
+  margin: -2px 0 10px;
+}
+@media (hover: hover) {
+  :root .sheet.preferences button.settings:hover {
+    background-color: #89879714;
+  }
+}
+@media (max-height: 780px) {
+  .sheet.preferences {
+    --tray-top: 66px;
+  }
+}
+@media (max-width: 850px) {
+  .sheet.preferences {
+    --bottom: max(12px, env(safe-area-inset-bottom));
+    width: min(410px, calc(100vw - 24px));
+    inset: auto 0 var(--bottom);
+    margin-inline: auto;
+    max-height: calc(100dvh - 24px - var(--bottom));
+  }
+}
+@media (max-width: 365px) {
+  .preferences .motion-sliders label {
+    gap: 7px;
+    font-size: 13px;
+  }
+}
