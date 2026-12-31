@@ -1,6 +1,7 @@
 import { type CSSProperties, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { Brand, Icon } from '../icons'
+import { Icon } from '../icons'
+import { SiteBrand, siteLanguage, siteDark, updateSiteAppearance } from '../Site'
 import '../style.css'
 import '../appearance.css'
 import './timeline.css'
@@ -41,8 +42,8 @@ type Work = { album: Album; sample: boolean }
 type Period = { from: string; to: string }
 
 function App() {
-  const [en, english] = useState(false)
-  const [dark, setDark] = useState(true)
+  const [en, english] = useState(siteLanguage === 'en')
+  const [dark, setDark] = useState(siteDark ?? true)
   const [work, setWork] = useState<Work | null>(null)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
@@ -335,6 +336,7 @@ function App() {
   }
   function changeView(nextMap: boolean) {
     if (nextMap === map || encoding) return
+    updateSiteAppearance(en, dark, !nextMap)
     setError('')
     if (!nextMap) {
       mapMemory.current = day || recap || draft ? { day, recap, period, draft, time } : null
@@ -800,13 +802,22 @@ function App() {
         }}
       />
       <header className="mast">
-        <Brand />
+        <SiteBrand
+          timeline
+          en={en}
+          dark={dark}
+          keepOpen={!!work && !work.sample}
+          busy={encoding || loading}
+        />
         {!narrow && switcher}
         <div className="glass tools">
           <button
             disabled={encoding}
             data-id="language"
-            onClick={() => english(!en)}
+            onClick={() => {
+              english(!en)
+              updateSiteAppearance(!en, dark)
+            }}
             title={t('Switch to English', '切換至繁體中文')}
           >
             {en ? '繁中' : 'EN'}
@@ -815,7 +826,10 @@ function App() {
           <button
             data-id="theme"
             aria-label={t('切換明暗', 'Toggle theme')}
-            onClick={() => setDark(!dark)}
+            onClick={() => {
+              setDark(!dark)
+              updateSiteAppearance(en, !dark)
+            }}
           >
             <Icon name={dark ? 'sun' : 'moon'} size={19} />
           </button>

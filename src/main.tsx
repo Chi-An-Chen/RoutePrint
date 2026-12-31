@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, useMemo, useLayoutEffect } from 'react'
 import { createRoot } from 'react-dom/client'
-import { Brand, Icon } from './icons'
+import { Icon } from './icons'
+import { isPages, siteLanguage, siteDark, SiteBrand, updateSiteAppearance } from './Site'
 import { CityPicker } from './CityPicker'
 import { detectHost, plan, routeProblem } from './city'
 import {
@@ -69,7 +70,7 @@ function download(blob: Blob, name: string) {
   window.setTimeout(() => URL.revokeObjectURL(url), 30000)
 }
 function App() {
-  const [lang, setLang] = useState<'zh' | 'en'>(initialLanguage)
+  const [lang, setLang] = useState<'zh' | 'en'>(() => siteLanguage ?? initialLanguage())
   const en = lang === 'en'
   const tr = (zh: string, enText: string) => (en ? enText : zh)
   const titles: Record<Sheet, string> = {
@@ -88,14 +89,16 @@ function App() {
       (demo ? tr('背景試映 · ', 'Background preview · ') : '') +
       tr('Routeprint · 台北散步海報', 'Routeprint · Taipei walking posters')
   }, [lang])
-  const { dark, setDark, custom, setCustom } = useAppearance()
+  const { dark, setDark, custom, setCustom } = useAppearance(siteDark)
   const motion = useStreetMotion()
   const [selected, setSelected] = useState(() => trip(initial))
-  const [host, setHost] = useState<RouteProvider | null>(null)
+  const [provider, setHost] = useState<RouteProvider | null>(null)
+  const host = isPages ? null : provider
   const [pending, setPending] = useState(false)
   const [problem, setProblem] = useState('')
   const inFlight = useRef<AbortController | null>(null)
   useEffect(() => {
+    if (isPages) return
     const request = new AbortController()
     detectHost(request.signal)
       .then((v) => {
@@ -264,7 +267,7 @@ function App() {
       canvas.current?.animate([{ opacity: 0.78 }, { opacity: 1 }], { duration: 270, easing: 'ease-out' })
   }, [id])
   async function route(next: Stops) {
-    if (!host) {
+    if (isPages || !host) {
       setSelected(trip({ from: next.from.id, to: next.to.id, via: next.via?.id ?? '' }))
       close()
       return
@@ -491,7 +494,7 @@ function App() {
         />
       )}
       <header className={demo ? 'mast demo-mast' : 'mast'}>
-        <Brand />
+        <SiteBrand en={en} dark={dark} keepOpen={!!note} />
         {demo && <BackgroundDemo en={en} dark={dark} />}
         <div className="header-buttons">
           <div className="glass tools">
@@ -505,6 +508,7 @@ function App() {
                 setMessage('')
                 setLang(next)
                 rememberLanguage(next)
+                updateSiteAppearance(!en, dark)
               }}
             >
               {tr('EN', '繁中')}
@@ -512,7 +516,10 @@ function App() {
             <i />
             <button
               data-id="theme"
-              onClick={() => setDark(!dark)}
+              onClick={() => {
+                setDark(!dark)
+                updateSiteAppearance(en, !dark)
+              }}
               title={themeAction}
               aria-label={themeAction}
             >
@@ -951,6 +958,24 @@ function App() {
           {sheet === 'about' && (
             <div className="body-copy">
               <strong lang="en">Turn places into keepsakes.</strong>
+              {isPages && (
+                <p>
+                  {tr(
+                    '試玩版使用六個地點和預先計算的步行路線。',
+                    'This demo uses six places and precomputed walking routes.',
+                  )}{' '}
+                  <a
+                    href="https://github.com/Chi-An-Chen/Routeprint-public/blob/main/SELF_HOST.md"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {tr(
+                      '自架版可搜尋台北市、地圖選點和規劃路線。',
+                      'Self-host to search Taipei, choose map pins and plan routes.',
+                    )}
+                  </a>
+                </p>
+              )}
               <p>
                 {host
                   ? tr(

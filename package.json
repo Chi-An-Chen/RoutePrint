@@ -13,6 +13,8 @@
     "build": "tsc --noEmit && vite build && vite build --mode demo",
     "demo": "vite --mode demo --host 127.0.0.1",
     "build:timeline": "tsc --noEmit && vite build --mode timeline",
+    "build:pages": "tsc --noEmit && vite build --mode pages && vite build --mode pages-timeline && node scripts/check-pages.mjs",
+    "smoke:pages": "node tests/pages.mjs",
     "smoke:timeline": "node tests/timeline.mjs && node tests/map.mjs && node tests/recap.mjs && node tests/map-overview.mjs && node tests/timeline-controls.mjs",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
     "smoke": "node tests/smoke.mjs && node tests/appearance.mjs"

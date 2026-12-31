@@ -18,8 +18,9 @@ function remember(key: string, value: string) {
   }
 }
 
-export function useAppearance() {
+export function useAppearance(siteDark?: boolean) {
   const [dark, setDarkState] = useState(() => {
+    if (siteDark !== undefined) return siteDark
     const theme =
       import.meta.env.MODE === 'demo' ? new URLSearchParams(location.search).get('theme') : null
     if (theme === 'light' || theme === 'dark') return theme === 'dark'

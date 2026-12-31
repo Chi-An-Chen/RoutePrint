@@ -1,0 +1,142 @@
+/* Only the two hosted entries have mode navigation. Keep the normal mast height. */
+.site-brand,
+.site-brand nav,
+.site-brand nav a {
+  display: flex;
+  align-items: center;
+}
+.site-brand {
+  gap: 22px;
+}
+.site-brand nav {
+  position: relative;
+  gap: 18px;
+  padding-left: 22px;
+  font-size: 15px;
+  font-weight: 580;
+  white-space: nowrap;
+}
+.site-brand nav::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  height: 18px;
+  width: 1px;
+  background: var(--rule, #25324f32);
+}
+.site-brand [aria-current] {
+  font-weight: 700;
+  color: var(--text);
+  line-height: 44px;
+  position: relative;
+}
+.site-brand [aria-current]::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 1px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--accent-fill);
+}
+.site-brand nav a {
+  color: var(--muted);
+  text-decoration: none;
+  border-radius: 8px;
+  min-height: 44px;
+  gap: 3px;
+}
+.site-brand a:hover,
+.site-brand a:focus-visible {
+  color: var(--accent);
+}
+.site-brand a[aria-disabled] {
+  opacity: 0.5;
+}
+.site-brand a:not([target]) svg {
+  display: none;
+  transform: rotate(-90deg);
+}
+.site-loading {
+  min-height: 100svh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  background: radial-gradient(ellipse 78% 120% at 0 0, #252836, transparent), #171719;
+  color: #f6f3eb;
+}
+.site-loading strong {
+  font-size: 25px;
+  letter-spacing: -0.035em;
+}
+.site-loading span {
+  font-size: 13px;
+  color: #c2c1c5;
+}
+@media (max-width: 1040px) {
+  .site-brand {
+    gap: 14px;
+  }
+  .site-brand nav {
+    padding-left: 14px;
+    gap: 14px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 980px) {
+  .mast .site-brand .brand {
+    font-size: 0;
+    gap: 0;
+  }
+  .site-brand nav {
+    padding-left: 0;
+  }
+  .site-brand nav::before {
+    display: none;
+  }
+}
+@media (max-width: 575px) {
+  .site-brand {
+    gap: 8px;
+  }
+  .site-brand nav [aria-current] {
+    display: none;
+  }
+  .site-brand nav a {
+    color: var(--accent);
+    gap: 0;
+  }
+  .site-brand nav a:not([target]) svg {
+    display: block;
+  }
+  .mast .site-brand .brand svg {
+    height: 26px;
+    width: 26px;
+  }
+}
+@media (max-width: 370px) {
+  .mast .site-brand {
+    gap: 5px;
+  }
+  .mast .site-brand .brand svg {
+    height: 23px;
+    width: 23px;
+  }
+  .site-brand nav {
+    font-size: 13px;
+  }
+  .site-brand + .header-buttons .tools button {
+    min-width: 39px;
+  }
+}
+@media (max-width: 339px) {
+  .site-brand + .header-buttons .tools button {
+    min-width: 36px;
+  }
+  .site-brand + .header-buttons .mobile-save {
+    width: 40px;
+  }
+  .site-brand nav a svg {
+    width: 13px;
+  }
+}
