@@ -12,7 +12,7 @@ GitHub Pages 的散步海報提供六個台北示範地點和預先計算的路�
 
 開啟公開站時，瀏覽器會向 GitHub 下載網頁和靜態資源。Timeline 載入後在瀏覽器內解析選取的檔案，不會上傳行程。若希望離線使用，請依下方步驟在本機建置並直接開啟 HTML。
 
-公開版另有[建置及發布說明](PAGES.md)。使用 `npm run build:pages` 產生靜態網站，再執行 `npm run smoke:pages` 測試。
+總回顧以 30 秒為目標，使用即時錄製的瀏覽器可能有些微片長差異。公開版另有[建置及發布說明](PAGES.md)。使用 `npm run build:pages` 產生靜態網站，再執行 `npm run smoke:pages` 測試。
 
 ## 快速開始
 

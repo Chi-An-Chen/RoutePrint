@@ -1,7 +1,15 @@
-import { type CSSProperties, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import {
+  type CSSProperties,
+  useEffect,
+  useEffectEvent,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 import { createRoot } from 'react-dom/client'
 import { Icon } from '../icons'
-import { SiteBrand, siteLanguage, siteDark, updateSiteAppearance } from '../Site'
+import { isPages, SiteBrand, siteLanguage, siteDark, updateSiteAppearance } from '../Site'
 import '../style.css'
 import '../appearance.css'
 import './timeline.css'
@@ -334,9 +342,27 @@ function App() {
       done({ error: 'reader' })
     }
   }
+  // Switching a URL fragment does not reload the app. Keep the existing
+  // album and reuse the same view transition as the on-screen switcher.
+  const followFragment = useEffectEvent(() => {
+    const nextMap = location.hash !== '#prints'
+    if (map === nextMap) return
+    if (encoding || loading || panel || large || about.current?.open) {
+      updateSiteAppearance(en, dark, !map)
+      return
+    }
+    changeView(nextMap)
+  })
+  useEffect(() => {
+    if (!isPages) return
+    const sync = () => followFragment()
+    window.addEventListener('hashchange', sync)
+    return () => window.removeEventListener('hashchange', sync)
+  }, [])
   function changeView(nextMap: boolean) {
     if (nextMap === map || encoding) return
-    updateSiteAppearance(en, dark, !nextMap)
+    const fragment = nextMap ? '' : '#prints'
+    if (location.hash !== fragment) updateSiteAppearance(en, dark, !nextMap)
     setError('')
     if (!nextMap) {
       mapMemory.current = day || recap || draft ? { day, recap, period, draft, time } : null

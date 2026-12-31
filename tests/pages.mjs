@@ -216,6 +216,14 @@ try {
   assert.equal(await el('prints').getAttribute('aria-pressed'), 'true')
   await click('map')
   assert.equal(new URL(page.url()).hash, '')
+  // A fragment-only navigation keeps the document alive. Its view must
+  // still follow the link, including when the browser goes back.
+  await page.evaluate(() => {
+    location.hash = 'prints'
+  })
+  await page.locator('[data-id="prints"][aria-pressed="true"]').waitFor()
+  await page.goBack()
+  await page.locator('[data-id="map"][aria-pressed="true"]').waitFor()
   await checkPolicy()
   const before = requests.length
   const url = page.url()

@@ -61,7 +61,7 @@ Choose **Play sample** to follow four fictional journeys along real railway line
 - **Full** combines tinted historical satellite imagery with streets. **Outline** emphasizes coasts, rivers and main roads. **Blocks** colors adjacent street blocks in Taiwan. Labels describe nearby areas and cannot confirm a visit. Detail is coarser outside Taiwan.
 - On phones, tap the date or map style below the artwork to change it. **Expand** opens a larger preview where you can scrub and zoom. Close it with the close button or Escape.
 
-Preview at 0.5×, 1×, 1.5× or 2×. **Save frame** captures the current map. Video export uses the applied dates, selected map style and original playback speed. A recap always lasts 30 seconds.
+Preview at 0.5×, 1×, 1.5× or 2×. **Save frame** captures the current map. Video export uses the applied dates, selected map style and original playback speed. A recap targets 30 seconds. Browsers that record the canvas in real time may vary slightly.
 
 ### Read the monthly prints
 
